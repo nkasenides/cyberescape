@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scenario Hub — CyberEscape</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#544FC0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8F8BFF',
+        'light-on-secondary-container': '#231791',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#231691',
+        'dark-secondary-container': '#3E37A9',
+        'dark-on-secondary-container': '#B3B0FF',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Shared App Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_lock</span>
+        </div>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">CyberEscape</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span data-component-id="badge-streak" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs min-h-[28px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface tabular-nums">
+          <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">local_fire_department</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">5d</span>
+        </span>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs min-h-[28px] px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">1,420 XP</span>
+        </span>
+        <a href="../profile-settings/ProfileSettings.html" aria-label="Open player profile" class="shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_1B7mfo3-VU-EV7nz80si6fM9AycKqhQvGMxagZQtBfETYTj7ezWOp2Q28utMQeX4amCMEUVzZZcxKkokCpUPlLO6S7I3Tu6lgsrcomHDl6sC4wckh41xAeFoeP5evBw_B0C68wYfkbk0HCRODWPnXbNVpvcC6VI9gcmZ4qKVxt3dNPD7qG53uwO5TlKp7sdYS-3Q5dO_fT4psNBo0mnyhXJ1MX3XXuhr_CawyQXWUJlNpSw" alt="Player avatar" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+        </a>
+      </div>
+    </header>
+
+    <!-- Top Segmented Navigation -->
+    <nav aria-label="Primary navigation">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="App sections" class="grid grid-cols-3 p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button role="tab" id="tab-rooms" aria-selected="true" aria-controls="panel-rooms" tabindex="0" class="min-h-[40px] px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Rooms</span>
+          </button>
+          <a role="tab" id="tab-ranks" aria-selected="false" tabindex="-1" href="../ranks/Ranks.html" class="inline-flex items-center justify-center min-h-[40px] px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ranks</span>
+          </a>
+          <a role="tab" id="tab-profile" aria-selected="false" tabindex="-1" href="../profile-settings/ProfileSettings.html" class="inline-flex items-center justify-center min-h-[40px] px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Profile</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms" class="flex flex-col gap-gutter-xl">
+      <!-- 1.1 Dedicated Daily Challenge Section (2-5 min self-contained activity) -->
+      <section aria-labelledby="daily-challenge-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h1 id="daily-challenge-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Daily Challenge</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs min-h-[28px] px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">08:42:15</span>
+          </span>
+        </div>
+
+        <article data-component-id="card-daily" data-component-type="card" data-component-variant="filled" class="rounded-xl bg-light-surface-variant border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Cryptography</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Intermediate</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Decode the Message</h2>
+            </div>
+            <span class="font-label text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">+120 XP</span>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Quick 3-min cipher: crack an intercepted shift note before the daily reset.
+          </p>
+
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Status: Ready · 5d streak</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">~3 min</span>
+          </div>
+
+          <footer class="flex items-center justify-end">
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../clue-cryptography/ClueCryptography.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] w-full px-gutter-xl py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary hover:opacity-95 transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Daily Challenge</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 1.2 - 1.4 Full Escape Rooms Catalogue with Categories & Difficulty -->
+      <section aria-labelledby="catalogue-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="catalogue-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Full Escape Rooms</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 Rooms</span>
+        </div>
+
+        <!-- Scrollable Category Filter Chips -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="group" aria-label="Filter by cybersecurity category">
+          <button type="button" onclick="filterRooms(&#39;all&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+          <button type="button" onclick="filterRooms(&#39;network&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Network Security</button>
+          <button type="button" onclick="filterRooms(&#39;social&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Social Engineering</button>
+          <button type="button" onclick="filterRooms(&#39;appsec&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Application Security</button>
+          <button type="button" onclick="filterRooms(&#39;forensics&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Digital Forensics</button>
+          <button type="button" onclick="filterRooms(&#39;crypto&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Cryptography</button>
+          <button type="button" onclick="filterRooms(&#39;malware&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Malware &amp; IR</button>
+          <button type="button" onclick="filterRooms(&#39;physical&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Physical Security</button>
+          <button type="button" onclick="filterRooms(&#39;cloud&#39;, this)" class="cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Cloud Security</button>
+        </div>
+
+        <!-- Redesigned Scenario Cards -->
+        <div id="room-list" class="flex flex-col gap-gutter-md">
+          <!-- Card 1: Coffee Shop Wi-Fi Trap (Intermediate, In Progress) -->
+          <article data-cat="network" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="room-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFrOD0g_d0mXcR8fGe717vD48LGHM3u9MxsGZBKM_-8v4Tku2xkEkeTLG5IrW73EzHxLDfPy4Sncn0YXi3ZBnFpMP8M2wrFa6AIyLCb5tjtVN-bS_reeSQBbT7S3XHrA5gEfh3D4lAbQ4YZdrTZpxND49q5Mtgs5fbEajrXy0EESgV4JCBcBm_9Sz0Z3X-rm749s4Iq1CzIkUd-d6thqD-lXZAiJqBoswUBO2RZHTjHsLuf26lnPm2WXMV" alt="Coffee shop interior illustration" class="w-full h-32 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Intermediate</span>
+                  <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">250 XP</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Coffee Shop Wi-Fi Trap</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Someone is intercepting traffic through a fake public Wi-Fi network.
+                </p>
+              </header>
+
+              <div class="flex items-center gap-gutter-sm flex-wrap text-light-on-surface-variant">
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">15–20 min · 5 Activities</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">· MitM · Wi-Fi</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Progress: 2 / 5</span>
+                  <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">40%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-2/5 rounded-full bg-light-primary"></div>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-end">
+                <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../escape-room-scene/EscapeRoomScene.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-transform duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Resume Room</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2: Urgent Invoice Phish (Beginner, Completed) -->
+          <article data-cat="social" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="room-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCD6yNpS-iJju90tXGzXwL8roH6QShfu5BVeVlGgfIut3gjwJ5trZ8oM7GsOFVaYMeOG92ijtFOwrlgui-tkHC_fwB9oA4UI8EtBhI7uy_q6Nx0gldWUb9dgcXmoqwO2j2CORkZheM98Tif2IpijRWhxt2k7Wm7M2P919jJuErJ0SY9H7iTN9grG3Tc4RXJG7vucd5QX358GrwxFCcG529XtN6hCkBHrRLNMPpvSXYh29OfXefgXH-m8c" alt="Suspicious email inspection illustration" class="w-full h-28 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-success font-label text-label-sm" data-design-text-token="label-sm">Beginner</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Completed · 200 XP</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Urgent Invoice Phish</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Trace a spoofed billing email and stop a social engineering pretext.
+                </p>
+              </header>
+              <div class="flex items-center gap-gutter-sm flex-wrap text-light-on-surface-variant">
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">10–15 min · 4 Activities</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">· Email Headers · SPF</span>
+              </div>
+              <footer class="flex items-center justify-end">
+                <a data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="../escape-room-scene/EscapeRoomScene.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-gutter-xl py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-transform duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Replay Room</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3: Lobby USB Drop (Advanced) -->
+          <article data-cat="malware" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="room-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxoZuGZl6N1MIGEyDJSeESCDM_N8kWG93-K4TZ1pqt9JCYfXOqNvNHHCRbhCJv6DQ8M5u2QOXrx9voivHM-cJGe4Vzd37Wpcw1NPkohGCmTS9dZZ1x-fMUWuWyqvt7wL6h02p0PqFrOFGxpPBSUsTSqADw0-qzY9oiVyWSwV87gn-VskQVGanztBEIHSwygBX1SSewH2pkxbyBVuDzekr2m8Nx-FEbJ2zpzUJdqMs1Bu6L0XWwbw55Jw" alt="USB drive by office printer illustration" class="w-full h-28 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Advanced</span>
+                  <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">350 XP</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Lobby USB Drop</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Investigate an unmarked flash drive, triage logs, and lock down RBAC.
+                </p>
+              </header>
+              <div class="flex items-center gap-gutter-sm flex-wrap text-light-on-surface-variant">
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20–25 min · 5 Activities</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">· Forensics · RBAC</span>
+              </div>
+              <footer class="flex items-center justify-end">
+                <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../escape-room-scene/EscapeRoomScene.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-transform duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Room</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4: Cloud Vault Breach (Expert) -->
+          <article data-cat="cloud" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="room-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Expert</span>
+                <span class="font-label text-label-sm text-light-error tabular-nums" data-design-text-token="label-sm">450 XP</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cloud Vault Misconfig</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Audit IAM roles, patch exposed APIs, and score critical cloud risks.
+              </p>
+            </header>
+            <div class="flex items-center gap-gutter-sm flex-wrap text-light-on-surface-variant">
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">25–30 min · 6 Activities</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">· Cloud IAM · Risk</span>
+            </div>
+            <footer class="flex items-center justify-end">
+              <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../escape-room-scene/EscapeRoomScene.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-transform duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Room</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function filterRooms(cat, btn) {
+      document.querySelectorAll('.cat-chip').forEach(c => {
+        c.className = 'cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'cat-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      document.querySelectorAll('.room-card').forEach(card => {
+        card.hidden = (cat !== 'all' && card.dataset.cat !== cat);
+      });
+    }
+  </script>
+
+
+</body></html>

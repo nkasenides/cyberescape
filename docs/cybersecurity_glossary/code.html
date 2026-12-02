@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Glossary — CyberEscape</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#544FC0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8F8BFF',
+        'light-on-secondary-container': '#231791',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#231691',
+        'dark-secondary-container': '#3E37A9',
+        'dark-on-secondary-container': '#B3B0FF',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;700&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" onclick="if(history.length&gt;1){history.back()}else{location.href=&#39;../escape-room-scene/EscapeRoomScene.html&#39;}" aria-label="Back to activity" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Glossary</h1>
+      <span id="term-count" class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">12 Terms</span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md">
+      <!-- Search Input -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="glossary-search" type="search" oninput="filterGlossary()" placeholder="Search a cybersecurity term..." aria-label="Search cybersecurity terms" class="w-full min-h-[44px] pl-11 pr-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="group" aria-label="Filter glossary by topic">
+        <button type="button" onclick="setCat(&#39;all&#39;, this)" class="g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+        <button type="button" onclick="setCat(&#39;threats&#39;, this)" class="g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Threats</button>
+        <button type="button" onclick="setCat(&#39;network&#39;, this)" class="g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Network</button>
+        <button type="button" onclick="setCat(&#39;email&#39;, this)" class="g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Email</button>
+        <button type="button" onclick="setCat(&#39;access&#39;, this)" class="g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Access</button>
+      </div>
+
+      <!-- Terms List -->
+      <div id="terms-list" class="flex flex-col gap-gutter-sm">
+        <article data-cat="threats" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Attack Vector</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Threats</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            The path or method an attacker uses to break in—such as a fake QR code, rogue Wi-Fi, or a spoofed email.
+          </p>
+        </article>
+
+        <article data-cat="network" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">BSSID</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Network</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            The unique hardware address of a Wi-Fi router. Two networks can share a name, but each router has its own BSSID.
+          </p>
+        </article>
+
+        <article data-cat="email" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">DKIM &amp; DMARC</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Email</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Email security checks that verify a message truly came from the domain it claims and was not altered in transit.
+          </p>
+        </article>
+
+        <article data-cat="network" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Evil Twin</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Network</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            A fake public Wi-Fi hotspot named like a real café or hotel network to spy on anyone who connects.
+          </p>
+        </article>
+
+        <article data-cat="threats" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Juice-Jacking</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Threats</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            When a tampered public USB charging port steals data or installs malware while charging your phone.
+          </p>
+        </article>
+
+        <article data-cat="access" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Least Access</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-success" data-design-text-token="label-sm">Access</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Giving each person only the permissions they actually need for their job—nothing extra.
+          </p>
+        </article>
+
+        <article data-cat="access" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">MFA (Multi-Factor Auth)</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-success" data-design-text-token="label-sm">Access</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Requiring a second proof of identity (like an authenticator app code) in addition to your password.
+          </p>
+        </article>
+
+        <article data-cat="threats" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quishing</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Threats</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Phishing using a fake QR code sticker placed over a real one to send you to a scam payment or login page.
+          </p>
+        </article>
+
+        <article data-cat="email" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Reply-To Mismatch</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Email</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            A phishing clue where the visible &#34;From&#34; address looks trusted, but replies are routed to a different domain.
+          </p>
+        </article>
+
+        <article data-cat="email" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SPF</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Email</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            A list of mail servers allowed to send email for a domain. A &#34;FAIL&#34; means the sender server is not authorized.
+          </p>
+        </article>
+
+        <article data-cat="threats" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SQL Injection</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Threats</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Tricking a website&#39;s database into running attacker commands by typing code into an unvalidated input field.
+          </p>
+        </article>
+
+        <article data-cat="access" class="term-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tailgating</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-success" data-design-text-token="label-sm">Access</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Sneaking into a secure building by walking closely behind an authorized person before the door closes.
+          </p>
+        </article>
+      </div>
+
+      <div id="no-results" class="hidden rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
+        No matching terms found. Try another keyword.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let activeCat = 'all';
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.g-chip').forEach(c => {
+        c.className = 'g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'g-chip shrink-0 min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      filterGlossary();
+    }
+    function filterGlossary() {
+      const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('.term-card').forEach(card => {
+        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        const matchText = !q || card.textContent.toLowerCase().includes(q);
+        const visible = matchCat && matchText;
+        card.classList.toggle('hidden', !visible);
+        if (visible) shown++;
+      });
+      document.getElementById('term-count').textContent = shown + (shown === 1 ? ' Term' : ' Terms');
+      document.getElementById('no-results').classList.toggle('hidden', shown > 0);
+    }
+  </script>
+
+
+</body></html>
